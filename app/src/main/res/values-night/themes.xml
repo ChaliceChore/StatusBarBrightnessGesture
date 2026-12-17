@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Dark-mode variant: window background is dark, so system bar icons are
-         drawn light. -->
+         drawn light. Parent matches values/themes.xml. -->
     <style name="Theme.StatusBarBrightnessGesture"
-        parent="Theme.Material3.DynamicColors.DayNight">
+        parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowNoTitle">true</item>
         <item name="android:windowLightStatusBar">false</item>
         <item name="android:windowLightNavigationBar">false</item>
     </style>
