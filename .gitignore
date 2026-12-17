@@ -11,6 +11,13 @@ app/build/
 local.properties
 captures/
 
+# Signing material must never be committed
+*.jks
+*.keystore
+*.p12
+keystore.properties
+signing.properties
+
 # OS
 .DS_Store
 Thumbs.db

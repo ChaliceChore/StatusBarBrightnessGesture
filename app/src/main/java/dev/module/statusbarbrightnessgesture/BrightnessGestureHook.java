@@ -1,5 +1,6 @@
 package dev.module.statusbarbrightnessgesture;
 
+import android.annotation.SuppressLint;
 import android.app.KeyguardManager;
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -432,6 +433,12 @@ public class BrightnessGestureHook implements IXposedHookLoadPackage {
 
     // ── Display resource initialisation ──────────────────────────────────────
 
+    // BlockedPrivateApi does not apply here. Lint judges the reflection below by
+    // this APK's targetSdk, but the code never runs in this app's process: it
+    // runs inside SystemUI, which LSPosed loads it into, and SystemUI is a
+    // platform app exempt from the non-SDK interface restrictions. All three
+    // members are verified to resolve on Android 16 and Android 17.
+    @SuppressLint("BlockedPrivateApi")
     private void initDisplayResources(Context context) {
         try {
             if (mMainHandler == null) mMainHandler = new Handler(Looper.getMainLooper());
